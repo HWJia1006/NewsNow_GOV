@@ -1,0 +1,227 @@
+/**
+ * 平滑滚动条样式
+ * 基于OverlayScrollbars的自定义样式
+ */
+
+/* 基础滚动条容器 */
+.smooth-scrollbar {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 新闻列表滚动条 */
+.news-list-scrollbar {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* 页面滚动条 */
+.page-scrollbar {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 深色模式滚动条样式 */
+.os-theme-dark.os-scrollbar {
+  /* 滚动条轨道 */
+  &.os-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+  }
+
+  /* 滚动条手柄 */
+  &.os-scrollbar-handle {
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.4) !important;
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, 0.5) !important;
+    }
+  }
+
+  /* 水平滚动条轨道 */
+  &.os-scrollbar-horizontal {
+    &.os-scrollbar-track {
+      height: 8px;
+    }
+
+    &.os-scrollbar-handle {
+      height: 8px;
+      min-width: 20px;
+    }
+  }
+
+  /* 垂直滚动条轨道 */
+  &.os-scrollbar-vertical {
+    &.os-scrollbar-track {
+      width: 8px;
+    }
+
+    &.os-scrollbar-handle {
+      width: 8px;
+      min-height: 20px;
+    }
+  }
+}
+
+/* 浅色模式滚动条样式 */
+.os-theme-light.os-scrollbar {
+  /* 滚动条轨道 */
+  &.os-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1) !important;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+  }
+
+  /* 滚动条手柄 */
+  &.os-scrollbar-handle {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.4) !important;
+    }
+
+    &:active {
+      background: rgba(0, 0, 0, 0.5) !important;
+    }
+  }
+
+  /* 水平滚动条轨道 */
+  &.os-scrollbar-horizontal {
+    &.os-scrollbar-track {
+      height: 8px;
+    }
+
+    &.os-scrollbar-handle {
+      height: 8px;
+      min-width: 20px;
+    }
+  }
+
+  /* 垂直滚动条轨道 */
+  &.os-scrollbar-vertical {
+    &.os-scrollbar-track {
+      width: 8px;
+    }
+
+    &.os-scrollbar-handle {
+      width: 8px;
+      min-height: 20px;
+    }
+  }
+}
+
+/* 滚动条交互状态 */
+.os-scrollbar {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+
+  &.os-scrollbar-auto-hide {
+    opacity: 0;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &.os-scrollbar-auto-hide-scrolling {
+    opacity: 1;
+  }
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  .os-scrollbar {
+    &.os-scrollbar-track {
+      /* 移动端增加滚动条宽度以便触摸 */
+      width: 12px !important;
+      height: 12px !important;
+    }
+
+    &.os-scrollbar-handle {
+      width: 12px !important;
+      height: 12px !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+    }
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .os-theme-dark.os-scrollbar {
+    &.os-scrollbar-track {
+      background: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    &.os-scrollbar-handle {
+      background: rgba(255, 255, 255, 0.6) !important;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.8) !important;
+      }
+    }
+  }
+
+  .os-theme-light.os-scrollbar {
+    &.os-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2) !important;
+    }
+
+    &.os-scrollbar-handle {
+      background: rgba(0, 0, 0, 0.6) !important;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.8) !important;
+      }
+    }
+  }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  .os-scrollbar {
+    &.os-scrollbar-track,
+    &.os-scrollbar-handle {
+      transition: none !important;
+    }
+  }
+}
+
+/* 隐藏滚动条但保持滚动功能 */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
+
+/* 水平滚动容器 */
+.horizontal-scroll-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.horizontal-scroll-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  .horizontal-scroll-container {
+    scroll-snap-type: none; /* 触摸设备关闭snap以提供更自然的滚动 */
+  }
+}

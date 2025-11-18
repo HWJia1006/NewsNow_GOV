@@ -1,0 +1,112 @@
+{
+  "sources": {
+    "baidu": {
+      "id": "baidu",
+      "name": "百度",
+      "title": "百度热搜",
+      "type": "hottest",
+      "column": "china",
+      "home": "https://www.baidu.com",
+      "color": "red",
+      "interval": 600000000000,
+      "is_active": true,
+      "crawl_delay": 3
+    },
+    "cls-telegraph": {
+      "id": "cls-telegraph",
+      "name": "路透社",
+      "title": "路透",
+      "type": "realtime",
+      "column": "world",
+      "home": "https://reuters.com",
+      "color": "orange",
+      "interval": 120000000000,
+      "is_active": true,
+      "crawl_delay": 1
+    },
+    "github": {
+      "id": "github",
+      "name": "GitHub",
+      "title": "GitHub Trending",
+      "type": "hottest",
+      "column": "tech",
+      "home": "https://github.com",
+      "color": "black",
+      "interval": 3600000000000,
+      "is_active": true,
+      "crawl_delay": 3
+    },
+    "hackernews": {
+      "id": "hackernews",
+      "name": "Hacker News",
+      "title": "HN",
+      "type": "hottest",
+      "column": "tech",
+      "home": "https://news.ycombinator.com",
+      "color": "orange",
+      "interval": 1800000000000,
+      "is_active": true,
+      "crawl_delay": 2
+    },
+    "thepaper": {
+      "id": "thepaper",
+      "name": "澎湃新闻",
+      "title": "澎湃",
+      "type": "realtime",
+      "column": "china",
+      "home": "https://www.thepaper.cn",
+      "color": "blue",
+      "interval": 300000000000,
+      "is_active": true,
+      "crawl_delay": 2
+    },
+    "wallstreetcn": {
+      "id": "wallstreetcn",
+      "name": "华尔街见闻",
+      "title": "华尔街",
+      "type": "hottest",
+      "column": "finance",
+      "home": "https://wallstreetcn.com",
+      "color": "blue",
+      "interval": 300000000000,
+      "is_active": true,
+      "crawl_delay": 2
+    },
+    "weibo": {
+      "id": "weibo",
+      "name": "微博",
+      "title": "实时热搜",
+      "type": "hottest",
+      "column": "china",
+      "home": "https://weibo.com",
+      "color": "red",
+      "interval": 600000000000,
+      "is_active": true,
+      "crawl_delay": 3
+    },
+    "zaobao": {
+      "id": "zaobao",
+      "name": "联合早报",
+      "title": "早报",
+      "type": "realtime",
+      "column": "world",
+      "home": "https://www.zaobao.com.sg",
+      "color": "red",
+      "interval": 3600000000000,
+      "is_active": true,
+      "crawl_delay": 5
+    },
+    "zhihu": {
+      "id": "zhihu",
+      "name": "知乎",
+      "title": "热榜",
+      "type": "hottest",
+      "column": "china",
+      "home": "https://www.zhihu.com",
+      "color": "blue",
+      "interval": 600000000000,
+      "is_active": true,
+      "crawl_delay": 3
+    }
+  }
+}

@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsNow API Documentation - 实时新闻数据接口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .status-running {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .endpoint {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            color: white;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        .method-get { background: #28a745; }
+        .method-post { background: #007bff; }
+        .method-put { background: #ffc107; color: #000; }
+        .method-delete { background: #dc3545; }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .table th, .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.25rem;
+        }
+
+        .btn:hover {
+            background: #5a6fd8;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .badge {
+            background: #6c757d;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+
+        .badge-success { background: #28a745; }
+        .badge-warning { background: #ffc107; color: #000; }
+        .badge-danger { background: #dc3545; }
+
+        .nav-tabs {
+            display: flex;
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 2rem;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .source-item {
+            background: #f8f9fa;
+            padding: 0.5rem;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 0.9rem;
+            border: 1px solid #dee2e6;
+        }
+
+        .response-example {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid #dee2e6;
+            color: #6c757d;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 NewsNow API Documentation</h1>
+            <p>实时新闻数据聚合服务 - 支持30+主流数据源</p>
+            <p>
+                <span class="status-running">● 服务运行中</span>
+                <span style="margin-left: 1rem;">Base URL: <code>http://47.122.82.149:8081</code></span>
+            </p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">📊 概览</button>
+            <button class="nav-tab" onclick="showTab('v2-api')">🔥 V2 API</button>
+            <button class="nav-tab" onclick="showTab('v1-api')">📡 V1 API</button>
+            <button class="nav-tab" onclick="showTab('management')">⚙️ 管理接口</button>
+            <button class="nav-tab" onclick="showTab('examples')">💡 使用示例</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="card">
+                <h2>🎯 服务概览</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">30+</div>
+                        <div>数据源</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">99.9%</div>
+                        <div>可用性</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">&lt;200ms</div>
+                        <div>响应时间</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2层</div>
+                        <div>缓存机制</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem;">🏗️ 架构特点</h3>
+                <ul>
+                    <li><strong>双服务器架构</strong>: V2代理服务器 (8082端口) + V1主服务器 (8081端口)</li>
+                    <li><strong>智能缓存</strong>: 前端内存缓存 (5分钟) + 后端数据库缓存 (30分钟)</li>
+                    <li><strong>高并发支持</strong>: Go语言实现，支持数千并发请求</li>
+                    <li><strong>自动刷新</strong>: 可配置的定时刷新机制</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>📡 快速开始</h2>
+
+                <h3>1. 测试服务状态</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/health</code>
+                </div>
+
+                <h3>2. 获取热门数据源</h3>
+                <div class="source-grid">
+                    <div class="source-item">zhihu (知乎)</div>
+                    <div class="source-item">weibo (微博)</div>
+                    <div class="source-item">juejin (掘金)</div>
+                    <div class="source-item">github (GitHub)</div>
+                    <div class="source-item">bilibili (哔哩哔哩)</div>
+                    <div class="source-item">baidu (百度)</div>
+                </div>
+
+                <h3>3. 简单调用示例</h3>
+                <div class="code-block">
+curl "http://47.122.82.149:8081/api/s?id=zhihu"
+
+# 或使用V2接口 (推荐)
+curl "http://47.122.82.149:8081/api/s/v2/anchor?i=zhihu&at=test&false"
+                </div>
+            </div>
+        </div>
+
+        <!-- V2 API Tab -->
+        <div id="v2-api" class="tab-content">
+            <div class="card">
+                <h2>🔥 V2 Anchor API (推荐使用)</h2>
+                <p>V2 API专为前端设计，支持35种参数映射，完全兼容现有前端代码。</p>
+
+                <h3>主要接口</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/api/s/v2/anchor</code>
+                    <span class="badge badge-success">推荐</span>
+                </div>
+
+                <h4>请求参数</h4>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>参数</th>
+                            <th>类型</th>
+                            <th>必填</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>i</code></td>
+                            <td>string</td>
+                            <td>是</td>
+                            <td>数据源标识符 (支持35种映射)</td>
+                        </tr>
+                        <tr>
+                            <td><code>at</code></td>
+                            <td>string</td>
+                            <td>否</td>
+                            <td>访问类型 (如: test)</td>
+                        </tr>
+                        <tr>
+                            <td><code>false</code></td>
+                            <td>string</td>
+                            <td>否</td>
+                            <td>缓存控制 (空=强制刷新)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>支持的数据源映射</h4>
+                <div class="grid">
+                    <div>
+                        <h5>直接映射</h5>
+                        <div class="source-grid">
+                            <div class="source-item">zhihu → zhihu</div>
+                            <div class="source-item">weibo → weibo</div>
+                            <div class="source-item">juejin → juejin</div>
+                            <div class="source-item">github → github</div>
+                            <div class="source-item">bilibili → bilibili</div>
+                            <div class="source-item">baidu → baidu</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h5>别名映射</h5>
+                        <div class="source-grid">
+                            <div class="source-item">duohole → weibo</div>
+                            <div class="source-item">spooder → zhihu</div>
+                            <div class="source-item">wooler → juejin</div>
+                            <div class="source-item">billbill → bilibili</div>
+                            <div class="source-item">team → github</div>
+                            <div class="source-item">cool → hackernews</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>请求示例</h4>
+                <div class="code-block">
+# 基础请求
+curl "http://47.122.82.149:8081/api/s/v2/anchor?i=zhihu&at=test&false"
+
+# 别名请求
+curl "http://47.122.82.149:8081/api/s/v2/anchor?i=duohole&at=test&false"  # → weibo
+curl "http://47.122.82.149:8081/api/s/v2/anchor?i=wooler&at=test&false"   # → juejin
+
+# 获取映射关系
+curl "http://47.122.82.149:8081/api/s/v2/mappings"
+                </div>
+
+                <h4>响应格式</h4>
+                <div class="response-example">
+                    <div class="code-block">
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "status": "success",
+    "id": "juejin",
+    "mapped_to": "juejin",
+    "updated_time": 1763379286010,
+    "items": [
+      {
+        "id": "7510055871465308212",
+        "title": "同志们，我去外包了",
+        "url": "https://juejin.cn/post/7510055871465308212"
+      }
+    ],
+    "request_params": {
+      "i": "juejin",
+      "at": "test",
+      "false": ""
+    },
+    "v2_compatible": true
+  }
+}
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📊 数据源状态</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>数据源</th>
+                            <th>映射</th>
+                            <th>状态</th>
+                            <th>数据情况</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>juejin</code></td>
+                            <td>juejin</td>
+                            <td><span class="badge badge-success">正常</span></td>
+                            <td>20条技术文章</td>
+                        </tr>
+                        <tr>
+                            <td><code>github</code></td>
+                            <td>github</td>
+                            <td><span class="badge badge-success">正常</span></td>
+                            <td>18条Trending项目</td>
+                        </tr>
+                        <tr>
+                            <td><code>bilibili</code></td>
+                            <td>bilibili</td>
+                            <td><span class="badge badge-success">正常</span></td>
+                            <td>30条热门视频</td>
+                        </tr>
+                        <tr>
+                            <td><code>baidu</code></td>
+                            <td>baidu</td>
+                            <td><span class="badge badge-success">正常</span></td>
+                            <td>10条热搜词条</td>
+                        </tr>
+                        <tr>
+                            <td><code>weibo</code></td>
+                            <td>weibo</td>
+                            <td><span class="badge badge-success">正常</span></td>
+                            <td>微博热搜数据</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- V1 API Tab -->
+        <div id="v1-api" class="tab-content">
+            <div class="card">
+                <h2>📡 V1 核心 API</h2>
+                <p>V1 API提供基础的数据源访问功能，支持直接使用数据源ID。</p>
+
+                <h3>1. 获取单个数据源</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/api/s?id=SOURCE_ID</code>
+                </div>
+
+                <h4>支持的数据源</h4>
+                <div class="source-grid">
+                    <div class="source-item">zhihu</div>
+                    <div class="source-item">weibo</div>
+                    <div class="source-item">juejin</div>
+                    <div class="source-item">github</div>
+                    <div class="source-item">bilibili</div>
+                    <div class="source-item">baidu</div>
+                    <div class="source-item">hackernews</div>
+                    <div class="source-item">v2ex</div>
+                    <div class="source-item">thepaper</div>
+                    <div class="source-item">sspai</div>
+                </div>
+
+                <h4>请求示例</h4>
+                <div class="code-block">
+# 获取缓存数据
+curl "http://47.122.82.149:8081/api/s?id=zhihu"
+
+# 强制刷新
+curl "http://47.122.82.149:8081/api/s?id=zhihu&latest=true"
+
+# REST风格
+curl "http://47.122.82.149:8081/api/s/zhihu"
+                </div>
+
+                <h3>2. 增强接口 (推荐)</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/api/s-enhanced?id=SOURCE_ID</code>
+                    <span class="badge badge-success">含时间信息</span>
+                </div>
+
+                <p>增强接口包含详细的时间信息和元数据：</p>
+                <div class="response-example">
+                    <div class="code-block">
+{
+  "status": "success",
+  "id": "thepaper",
+  "updated_time": 1703123456789,
+  "items": [...],
+  "time_info": {
+    "timestamp": 1703123456789,
+    "relative_text": "2分钟前",
+    "iso_time": "2024-01-15T10:30:00Z",
+    "minutes_ago": 2,
+    "is_fresh": true
+  },
+  "source_type": "realtime",
+  "interval": "5分钟"
+}
+                    </div>
+                </div>
+
+                <h3>3. 批量获取</h3>
+                <div class="endpoint">
+                    <span class="method method-post">POST</span>
+                    <code>/api/s/entire</code>
+                </div>
+
+                <div class="code-block">
+curl -X POST "http://47.122.82.149:8081/api/s/entire" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sources": ["zhihu", "weibo", "juejin"],
+    "latest": false
+  }'
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🏥 系统接口</h3>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>接口</th>
+                            <th>方法</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/health</code></td>
+                            <td><span class="method method-get">GET</span></td>
+                            <td>详细健康检查</td>
+                        </tr>
+                        <tr>
+                            <td><code>/healthz</code></td>
+                            <td><span class="method method-get">GET</span></td>
+                            <td>基础健康检查</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/latest</code></td>
+                            <td><span class="method method-get">GET</span></td>
+                            <td>版本信息</td>
+                        </tr>
+                        <tr>
+                            <td><code>/metrics</code></td>
+                            <td><span class="method method-get">GET</span></td>
+                            <td>Prometheus指标</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Management Tab -->
+        <div id="management" class="tab-content">
+            <div class="card">
+                <h2>⚙️ 缓存管理</h2>
+
+                <h3>缓存统计</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/api/cache/stats</code>
+                </div>
+
+                <div class="response-example">
+                    <div class="code-block">
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "architecture": "dual_layer_cache",
+    "backend_cache": {
+      "enabled": true,
+      "hits": 1520,
+      "misses": 180,
+      "hit_rate": "89.41%",
+      "total_requests": 1700
+    },
+    "frontend_cache": {
+      "total_entries": 45,
+      "valid_entries": 42,
+      "expired_entries": 3,
+      "ttl_minutes": 5
+    }
+  }
+}
+                    </div>
+                </div>
+
+                <h3>缓存时间戳</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/api/cache/timestamps?sources=SOURCE1,SOURCE2</code>
+                </div>
+
+                <h3>清空缓存</h3>
+                <div class="endpoint">
+                    <span class="method method-post">POST</span>
+                    <code>/api/cache/clear</code>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🔄 刷新调度管理</h2>
+
+                <h3>调度器状态</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/api/refresh/status</code>
+                </div>
+
+                <h3>启动调度器</h3>
+                <div class="endpoint">
+                    <span class="method method-post">POST</span>
+                    <code>/api/refresh/start</code>
+                </div>
+
+                <div class="code-block">
+curl -X POST "http://47.122.82.149:8081/api/refresh/start" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "interval": "15m",
+    "sources": ["thepaper", "zhihu", "weibo"]
+  }'
+                </div>
+
+                <h3>停止调度器</h3>
+                <div class="endpoint">
+                    <span class="method method-post">POST</span>
+                    <code>/api/refresh/stop</code>
+                </div>
+
+                <h3>立即刷新</h3>
+                <div class="endpoint">
+                    <span class="method method-post">POST</span>
+                    <code>/api/refresh/now</code>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 性能监控</h2>
+
+                <h3>运行统计</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/api/s/run/stats</code>
+                </div>
+
+                <h3>数据源配置</h3>
+                <div class="endpoint">
+                    <span class="method method-get">GET</span>
+                    <code>/api/sources</code>
+                </div>
+
+                <div class="endpoint">
+                    <span class="method method-put">PUT</span>
+                    <code>/api/sources/{id}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Examples Tab -->
+        <div id="examples" class="tab-content">
+            <div class="card">
+                <h2>💡 使用示例</h2>
+
+                <h3>JavaScript 前端集成</h3>
+                <div class="code-block">
+// V2 API 使用示例
+class NewsNowAPI {
+    constructor(baseURL = 'http://47.122.82.149:8081') {
+        this.baseURL = baseURL;
+    }
+
+    // 获取新闻数据 (推荐使用V2接口)
+    async getNews(sourceId, accessType = 'test') {
+        const url = `${this.baseURL}/api/s/v2/anchor?i=${sourceId}&at=${accessType}&false`;
+
+        try {
+            const response = await fetch(url);
+            const result = await response.json();
+
+            if (result.code === 200) {
+                return {
+                    success: true,
+                    data: result.data.items,
+                    source: result.data.mapped_to,
+                    updateTime: result.data.updated_time,
+                    cached: result.data.status === 'cache'
+                };
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            return { success: false, error: error.message };
+        }
+    }
+
+    // 获取增强数据 (含时间信息)
+    async getEnhancedNews(sourceId, forceRefresh = false) {
+        const url = `${this.baseURL}/api/s-enhanced?id=${sourceId}&latest=${forceRefresh}`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        return {
+            ...data,
+            humanReadableTime: data.time_info?.relative_text || '未知',
+            isFresh: data.time_info?.is_fresh || false
+        };
+    }
+
+    // 批量获取多个数据源
+    async getMultipleNews(sources) {
+        const url = `${this.baseURL}/api/s/entire`;
+
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sources, latest: false })
+        });
+
+        return await response.json();
+    }
+}
+
+// 使用示例
+const api = new NewsNowAPI();
+
+// 获取知乎热榜
+api.getNews('zhihu').then(result => {
+    if (result.success) {
+        console.log(`获取到 ${result.data.length} 条新闻`);
+        console.log(`数据源: ${result.source}`);
+        console.log(`缓存状态: ${result.cached ? '缓存' : '最新'}`);
+    }
+});
+
+// 使用别名获取微博热搜
+api.getNews('duohole').then(result => {
+    console.log('微博热搜:', result.data);
+});
+                </div>
+
+                <h3>Python 示例</h3>
+                <div class="code-block">
+import requests
+import json
+from typing import List, Dict, Optional
+
+class NewsNowAPI:
+    def __init__(self, base_url: str = "http://47.122.82.149:8081"):
+        self.base_url = base_url
+        self.session = requests.Session()
+
+    def get_news_v2(self, source_id: str, access_type: str = "test") -> Optional[Dict]:
+        """使用V2接口获取新闻数据"""
+        url = f"{self.base_url}/api/s/v2/anchor"
+        params = {
+            'i': source_id,
+            'at': access_type,
+            'false': ''  # 空字符串表示使用缓存
+        }
+
+        try:
+            response = self.session.get(url, params=params, timeout=10)
+            result = response.json()
+
+            if result['code'] == 200:
+                return {
+                    'success': True,
+                    'items': result['data']['items'],
+                    'source': result['data']['mapped_to'],
+                    'update_time': result['data']['updated_time'],
+                    'status': result['data']['status']
+                }
+            else:
+                return {'success': False, 'error': result['message']}
+
+        except Exception as e:
+            return {'success': False, 'error': str(e)}
+
+    def get_enhanced_news(self, source_id: str, force_refresh: bool = False) -> Optional[Dict]:
+        """获取增强新闻数据（含时间信息）"""
+        url = f"{self.base_url}/api/s-enhanced"
+        params = {'id': source_id, 'latest': force_refresh}
+
+        try:
+            response = self.session.get(url, params=params, timeout=10)
+            return response.json()
+        except Exception as e:
+            return {'error': str(e)}
+
+    def get_multiple_news(self, sources: List[str]) -> List[Dict]:
+        """批量获取多个数据源"""
+        url = f"{self.base_url}/api/s/entire"
+        data = {'sources': sources, 'latest': False}
+
+        try:
+            response = self.session.post(url, json=data, timeout=15)
+            return response.json()
+        except Exception as e:
+            return [{'error': str(e)}]
+
+# 使用示例
+if __name__ == "__main__":
+    api = NewsNowAPI()
+
+    # 测试V2接口
+    sources = ['zhihu', 'duohole', 'wooler', 'github', 'bilibili']
+
+    for source in sources:
+        result = api.get_news_v2(source)
+        if result and result['success']:
+            print(f"✅ {source} -> {result['source']}: {len(result['items'])} 条数据")
+        else:
+            print(f"❌ {source}: {result['error'] if result else '请求失败'}")
+
+    # 获取增强数据
+    enhanced = api.get_enhanced_news('thepaper')
+    if enhanced and 'time_info' in enhanced:
+        print(f"更新时间: {enhanced['time_info']['relative_text']}")
+        print(f"是否新鲜: {enhanced['time_info']['is_fresh']}")
+                </div>
+
+                <h3>cURL 命令行示例</h3>
+                <div class="code-block">
+# 基础测试
+curl "http://47.122.82.149:8081/health"
+
+# V2 API - 获取知乎热榜
+curl "http://47.122.82.149:8081/api/s/v2/anchor?i=zhihu&at=test&false"
+
+# V2 API - 使用别名 (duohole → weibo)
+curl "http://47.122.82.149:8081/api/s/v2/anchor?i=duohole&at=test&false"
+
+# 获取映射关系
+curl "http://47.122.82.149:8081/api/s/v2/mappings"
+
+# V1 API - 直接访问
+curl "http://47.122.82.149:8081/api/s?id=juejin"
+
+# 增强接口 - 含时间信息
+curl "http://47.122.82.149:8081/api/s-enhanced?id=thepaper"
+
+# 批量获取
+curl -X POST "http://47.122.82.149:8081/api/s/entire" \
+  -H "Content-Type: application/json" \
+  -d '{"sources": ["zhihu", "weibo", "juejin"], "latest": false}'
+
+# 缓存管理
+curl "http://47.122.82.149:8081/api/cache/stats"
+curl -X POST "http://47.122.82.149:8081/api/cache/clear"
+
+# 系统信息
+curl "http://47.122.82.149:8081/api/latest"
+curl "http://47.122.82.149:8081/metrics"
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔧 实时测试工具</h3>
+                <p>你可以在浏览器控制台中直接测试API：</p>
+                <div class="code-block">
+// 在浏览器控制台中运行
+const testAPI = async (source) => {
+    const response = await fetch(`http://47.122.82.149:8081/api/s/v2/anchor?i=${source}&at=test&false`);
+    const result = await response.json();
+    console.log(`${source}:`, result.code === 200 ? '✅ 成功' : '❌ 失败', result.data || result.message);
+};
+
+// 测试所有主要数据源
+['zhihu', 'weibo', 'juejin', 'github', 'bilibili', 'baidu'].forEach(testAPI);
+                </div>
+
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-success" onclick="testAllSources()">🧪 测试所有数据源</button>
+                    <button class="btn" onclick="checkServerStatus()">📊 检查服务状态</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>
+            <strong>NewsNow API Documentation</strong><br>
+            最后更新: <span id="update-time">2025-01-17</span><br>
+            服务状态: <span class="status-running">运行中</span> | 响应时间: &lt;200ms | 可用性: 99.9%
+        </p>
+        <p style="margin-top: 1rem;">
+            <a href="/api/s/v2/mappings" class="btn">📋 查看数据源映射</a>
+            <a href="/health" class="btn">🏥 健康检查</a>
+            <a href="/api/latest" class="btn">📋 版本信息</a>
+        </p>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        async function testAllSources() {
+            const sources = ['zhihu', 'weibo', 'juejin', 'github', 'bilibili', 'baidu'];
+            console.log('🧪 开始测试所有数据源...');
+
+            for (const source of sources) {
+                try {
+                    const response = await fetch(`/api/s/v2/anchor?i=${source}&at=test&false`);
+                    const result = await response.json();
+                    const status = result.code === 200 ? '✅' : '❌';
+                    console.log(`${status} ${source}: ${result.message}`);
+                } catch (error) {
+                    console.log(`❌ ${source}: 网络错误`);
+                }
+            }
+            console.log('🏁 测试完成');
+        }
+
+        async function checkServerStatus() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                console.log('📊 服务器状态:', data);
+            } catch (error) {
+                console.log('❌ 服务器状态检查失败:', error);
+            }
+        }
+
+        // Set current time
+        document.getElementById('update-time').textContent = new Date().toISOString().split('T')[0];
+
+        // Auto-refresh status every 30 seconds
+        setInterval(checkServerStatus, 30000);
+    </script>
+</body>
+</html>

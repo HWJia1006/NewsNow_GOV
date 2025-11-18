@@ -1,0 +1,37 @@
+{
+  "platforms": [
+    {
+      "name": "qwen",
+      "base_url": "https://dashscope.aliyuncs.com",
+      "auth_type": "bearer",
+      "default_headers": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "name": "kimi",
+      "base_url": "https://api.moonshot.cn",
+      "auth_type": "bearer",
+      "default_headers": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "name": "doubao",
+      "base_url": "https://api.openai.toutiao.com",
+      "auth_type": "bearer",
+      "default_headers": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      }
+    }
+  ],
+  "rate_limit": {
+    "qwen": { "requests_per_min": 60, "burst": 10 },
+    "kimi": { "requests_per_min": 60, "burst": 10 },
+    "doubao": { "requests_per_min": 60, "burst": 10 }
+  },
+  "timeout": 15000
+}

@@ -1,0 +1,120 @@
+# ====================================
+# AI Processing Configuration
+# 生成AI摘要、评论和标签的核心配置
+# ====================================
+
+# AI提供商配置
+ai_providers:
+  # OpenAI配置
+  openai:
+    enabled: true
+    api_key: "${OPENAI_API_KEY}"  # 从环境变量读取
+    model: "gpt-3.5-turbo"        # 使用的模型
+    max_tokens: 1000              # 最大token数
+    temperature: 0.7              # 温度参数（0-1，越高越创造性）
+    max_retries: 3                # 最大重试次数
+    timeout: 30                   # 超时时间（秒）
+    rate_limit: 60                # 每分钟最大请求数
+
+  # Anthropic Claude配置（预留）
+  claude:
+    enabled: false
+    api_key: "${ANTHROPIC_API_KEY}"
+    model: "claude-3-sonnet-20240229"
+    max_tokens: 1000
+    temperature: 0.7
+    max_retries: 3
+    timeout: 30
+    rate_limit: 60
+
+  # 本地Ollama配置（预留）
+  ollama:
+    enabled: false
+    base_url: "http://localhost:11434"
+    model: "llama3"
+    max_tokens: 1000
+    temperature: 0.7
+    timeout: 60
+    max_retries: 2
+
+# 摘要生成配置
+summarization:
+  enabled: true
+  # 摘要长度（token数）
+  max_summary_tokens: 300
+  min_summary_tokens: 100
+  # 同时处理的新闻数
+  batch_size: 5
+  # 处理间隔（毫秒）
+  process_interval: 1000
+  # 摘要质量设置
+  quality_preset: "balanced"  # 可选：concise, balanced, detailed
+
+# 评论生成配置（预留）
+commentary:
+  enabled: false
+  max_tokens: 200
+  style: "analytical"  # 可选：analytical, humorous, formal
+
+# 关键词提取配置
+keywords:
+  enabled: true
+  max_keywords: 8
+  min_confidence: 0.6
+
+# 分类配置
+categorization:
+  enabled: true
+  # 预定义分类
+  categories:
+    - "政治"
+    - "经济"
+    - "科技"
+    - "娱乐"
+    - "体育"
+    - "国际"
+    - "社会"
+  # 是否允许AI创建新分类
+  allow_new_categories: false
+
+# 重要性评分
+importance_scoring:
+  enabled: true
+  # 评分标准（1-5星）
+  criteria:
+    1: "一般新闻，影响范围小"
+    2: "值得关注的地方性新闻"
+    3: "有区域影响的重要新闻"
+    4: "全国范围影响的重要新闻"
+    5: "具有重大历史意义的突破性新闻"
+
+# 内容过滤配置
+filtering:
+  # 敏感词过滤
+  profanity_filter: true
+  blocked_keywords: []
+
+  # 最低质量标准
+  min_content_quality: 0.5
+
+# 缓存配置
+caching:
+  # AI生成结果缓存时间（分钟）
+  ai_result_ttl: 60
+  # 相似内容复用缓存
+  enable_similarity_cache: true
+
+# 日志配置
+logging:
+  level: "info"  # debug, info, warn, error
+  log_ai_requests: true
+  log_ai_responses: false  # 关闭以避免日志过大
+
+# 监控和告警
+monitoring:
+  # 请求成功率阈值
+  success_rate_threshold: 0.9
+  # 平均响应时间阈值（毫秒）
+  avg_response_time_threshold: 5000
+  # 失败告警
+  alert_on_failure: true

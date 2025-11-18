@@ -160,3 +160,14 @@ credentials.txt
 
 nul
 NUL
+
+# 备份文件
+*BACKUP*
+*backup*
+*.local.json
+temp_*
+
+# 真实环境文件（不是示例）
+.env
+.env.local
+.env.*.local
