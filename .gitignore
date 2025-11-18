@@ -1,0 +1,162 @@
+# 操作系统生成的文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE 和编辑器文件
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+.history/
+
+# Node.js 相关 (frontend 目录)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm
+.eslintcache
+.nyc_output
+coverage/
+*.lcov
+
+# React/前端构建产物
+frontend/dist/
+frontend/build/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Go 相关
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+go.work.sum
+
+# Go 工具生成的文件
+vendor/
+*.prof
+*.test
+*.cover
+*.prof
+*.pprof
+
+# 测试和覆盖率文件
+coverage.txt
+coverage.out
+coverage.html
+*.cover
+
+# 日志文件
+*.log
+logs/
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 配置文件 (包含敏感信息)
+*.env
+.env
+config/secret.yaml
+config/private.yaml
+config/production.yaml
+config/local.yaml
+config/credentials.json
+secrets/
+credentials/
+
+# API 密钥和证书
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+certificates/
+ssl/
+
+# 临时文件和缓存
+tmp/
+temp/
+.tmp/
+.cache/
+*.tmp
+*.temp
+
+# 备份文件
+*.bak
+*.backup
+*.old
+
+# 压缩文件
+*.zip
+*.tar.gz
+*.rar
+
+# 测试结果 (如果包含敏感数据)
+test_results/
+test_data/
+*.json.bak
+
+# AI 配置 (如果包含 API 密钥)
+config/ai.yaml
+ai-config/
+
+# 本地开发配置
+.local/
+local/
+dev/
+
+# 文档草稿
+draft/
+*.draft.md
+
+# 性能分析
+*.prof
+*.pprof
+*.cpu
+*.mem
+
+# 容器相关
+.dockerignore
+
+# CI/CD 相关
+.github/workflows/*.local.yml
+
+# 本地脚本和工具
+scripts/local/
+tools/local/
+
+# 个人笔记和文档
+personal/
+private/
+NOTES.md
+TODO.md
+PERSONAL.md
+
+# 其他敏感文件
+passwords.txt
+secrets.txt
+private_keys/
+api_keys/
+credentials.txt
+
+nul
+NUL
